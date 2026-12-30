@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ASP Aroma Glow - Luxury handcrafted scented candles in Nepal. Discover vanilla, rose, lavender, jasmine, coffee and lemon candles.">
+<title>ASP Aroma Glow | Luxury Scented Candles</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+/* =========================================
+   01. GLOBAL SETTINGS
+========================================= */
+
+:root {
+    --cream: #fff9f1;
+    --beige: #f1e4d4;
+    --brown: #76513b;
+    --dark: #33251f;
+    --gold: #c69c65;
+    --pink: #e9c6bd;
+    --white: #ffffff;
+    --muted: #8d7b70;
+    --shadow: 0 10px 35px rgba(60,35,20,0.10);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.section-padding {
+    padding: 90px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading span {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.section-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 600;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================================
+   02. ANNOUNCEMENT BAR
+========================================= */
+
+.announcement {
+    background: var(--dark);
+    color: var(--white);
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.announcement i {
+    color: var(--gold);
+    margin: 0 7px;
+}
+
+/* =========================================
+   03. NAVIGATION
+========================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255,249,241,0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+}
+
+.navbar {
+    min-height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--brown);
+    color: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.logo-text h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    color: var(--brown);
+    line-height: 1;
+}
+
+.logo-text p {
+    font-size: 9px;
+    letter-spacing: 4px;
+    margin-top: 5px;
+    color: var(--muted);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-icon {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: var(--brown);
+    position: relative;
+}
+
+.cart-count {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: var(--gold);
+    color: white;
+    font-size: 10px;
+    border-radius: 50%;
+    width: 17px;
+    height: 17px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 23px;
+    color: var(--brown);
+}
+
+/* =========================================
+   04. HERO SECTION
+========================================= */
+
+.hero {
+    min-height: 650px;
+    background:
+        linear-gradient(90deg,rgba(35,22,15,.72),rgba(35,22,15,.12)),
+        url('https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=2000&q=85');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+    padding: 90px 0;
+}
+
+.hero-tag {
+    color: #e8c69d;
+    letter-spacing: 5px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.hero h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px,7vw,82px);
+    line-height: 1.05;
+    margin: 22px 0;
+    font-weight: 500;
+}
+
+.hero h2 em {
+    color: #e8c69d;
+}
+
+.hero p {
+    max-width: 470px;
+    line-height: 1.9;
+    font-size: 14px;
+    color: #f3e9df;
+}
+
+.btn {
+    display: inline-block;
+    border: none;
+    padding: 15px 30px;
+    background: var(--brown);
+    color: white;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: .3s;
+    text-transform: uppercase;
+}
+
+.btn:hover {
+    background: var(--gold);
+    transform: translateY(-3px);
+}
+
+.btn-light {
+    background: var(--cream);
+    color: var(--brown);
+}
+
+.hero .btn {
+    margin-top: 30px;
+}
+
+/* =========================================
+   05. FEATURES
+========================================= */
+
+.features {
+    background: var(--white);
+    padding: 35px 0;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 25px;
+}
+
+.feature-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.feature-item i {
+    font-size: 26px;
+    color: var(--gold);
+}
+
+.feature-item h4 {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.feature-item p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+/* =========================================
+   06. CATEGORY SECTION
+========================================= */
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.category-card {
+    position: relative;
+    height: 270px;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.category-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s;
+}
+
+.category-card:hover img {
+    transform: scale(1.08);
+}
+
+.category-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent,rgba(0,0,0,.65));
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    padding: 25px;
+    color: white;
+}
+
+.category-overlay h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+}
+
+.category-overlay p {
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   07. PRODUCT SECTION
+========================================= */
+
+.products-section {
+    background: #f8f0e7;
+}
+
+.product-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid #d7c5b4;
+    padding: 10px 22px;
+    color: var(--brown);
+    font-size: 12px;
+    transition: .3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--brown);
+    color: white;
+    border-color: var(--brown);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 28px;
+}
+
+.product-card {
+    background: white;
+    overflow: hidden;
+    border-radius: 4px;
+    transition: .3s;
+    box-shadow: 0 5px 25px rgba(0,0,0,.03);
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow);
+}
+
+.product-image {
+    height: 310px;
+    position: relative;
+    overflow: hidden;
+    background: var(--beige);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.06);
+}
+
+.product-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--gold);
+    color: white;
+    font-size: 10px;
+    padding: 6px 12px;
+}
+
+.product-wishlist {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    background: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    color: var(--brown);
+}
+
+.product-wishlist.liked {
+    color: #d45b66;
+}
+
+.product-info {
+    padding: 22px;
+}
+
+.product-stars {
+    color: var(--gold);
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.product-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+}
+
+.product-info p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 8px 0 14px;
+}
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.product-price {
+    color: var(--brown);
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.add-cart {
+    border: none;
+    background: var(--brown);
+    color: white;
+    padding: 11px 15px;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.add-cart:hover {
+    background: var(--gold);
+}
+
+/* =========================================
+   08. BRAND STORY
+========================================= */
+
+.story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.story-image {
+    position: relative;
+}
+
+.story-image img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+}
+
+.story-content span {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.story-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 54px;
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.story-content p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.story-content .btn {
+    margin-top: 10px;
+}
+
+/* =========================================
+   09. PROMOTION BANNER
+========================================= */
+
+.promo-banner {
+    background:
+        linear-gradient(rgba(41,27,19,.65),rgba(41,27,19,.65)),
+        url('https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    padding: 110px 20px;
+    color: white;
+}
+
+.promo-banner span {
+    color: #e8c69d;
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+.promo-banner h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 55px;
+    margin: 18px 0;
+}
+
+.promo-banner p {
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+/* =========================================
+   10. BENEFITS
+========================================= */
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 30px;
+}
+
+.benefit-card {
+    text-align: center;
+    padding: 40px 25px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.benefit-card i {
+    font-size: 35px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.benefit-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.benefit-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   11. TESTIMONIALS
+========================================= */
+
+.testimonials {
+    background: #f5e9dc;
+}
+
+.testimonial-card {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+}
+
+.testimonial-card .quote-icon {
+    font-size: 35px;
+    color: var(--gold);
+}
+
+.testimonial-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 29px;
+    line-height: 1.5;
+    margin: 25px 0;
+}
+
+.testimonial-card h4 {
+    font-size: 13px;
+}
+
+.testimonial-card span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* =========================================
+   12. NEWSLETTER
+========================================= */
+
+.newsletter {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.newsletter h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+}
+
+.newsletter p {
+    color: #d3c2b4;
+    font-size: 12px;
+    margin: 12px 0 25px;
+}
+
+.newsletter-form {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 16px;
+    border: none;
+    outline: none;
+    min-width: 0;
+}
+
+.newsletter-form button {
+    background: var(--gold);
+    color: white;
+    border: none;
+    padding: 0 25px;
+}
+
+/* =========================================
+   13. FOOTER
+========================================= */
+
+footer {
+    background: #211813;
+    color: white;
+    padding: 70px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 40px;
+    padding-bottom: 45px;
+}
+
+.footer-brand h2 {
+    font-family: 'Cormorant Garamond', serif;
+    color: #e3bd91;
+    font-size: 32px;
+}
+
+.footer-brand p {
+    color: #b8a69b;
+    font-size: 12px;
+    line-height: 1.9;
+    margin: 15px 0;
+}
+
+.footer-column h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #e3bd91;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column li {
+    margin: 12px 0;
+    font-size: 12px;
+    color: #c5b7ac;
+}
+
+.footer-column a:hover {
+    color: var(--gold);
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    width: 36px;
+    height: 36px;
+    background: #49372b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+
+.footer-bottom {
+    border-top: 1px solid #49372b;
+    padding-top: 22px;
+    text-align: center;
+    font-size: 11px;
+    color: #a18e82;
+}
+
+/* =========================================
+   14. SHOPPING CART SIDEBAR
+========================================= */
+
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    z-index: 1999;
+    display: none;
+}
+
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -450px;
+    height: 100vh;
+    width: 420px;
+    max-width: 90%;
+    background: white;
+    z-index: 2000;
+    transition: .4s;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-sidebar.open {
+    right: 0;
+}
+
+.cart-overlay.open {
+    display: block;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-header h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+}
+
+.close-cart {
+    border: none;
+    background: none;
+    font-size: 23px;
+}
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 0;
+}
+
+.cart-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.cart-item img {
+    width: 70px;
+    height: 75px;
+    object-fit: cover;
+}
+
+.cart-item h4 {
+    font-size: 13px;
+}
+
+.cart-item p {
+    color: var(--gold);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.remove-item {
+    margin-left: auto;
+    border: none;
+    background: none;
+    color: #c45b5b;
+}
+
+.cart-total {
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.cart-total div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.checkout-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: var(--brown);
+    color: white;
+    padding: 15px;
+    border: none;
+}
+
+/* =========================================
+   15. QUICK VIEW MODAL
+========================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    z-index: 3000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    width: 750px;
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+}
+
+.modal-content img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.modal-details {
+    padding: 35px;
+    align-self: center;
+}
+
+.modal-details h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+}
+
+.modal-details p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.modal-close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    background: white;
+    border: none;
+    font-size: 25px;
+    z-index: 1;
+}
+
+/* =========================================
+   16. WHATSAPP FLOATING BUTTON
+========================================= */
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1000;
+    width: 58px;
+    height: 58px;
+    background: #25D366;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 29px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.2);
+    transition: .3s;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+}
+
+/* =========================================
+   17. BACK TO TOP
+========================================= */
+
+.back-top {
+    position: fixed;
+    bottom: 95px;
+    right: 32px;
+    width: 42px;
+    height: 42px;
+    background: var(--brown);
+    color: white;
+    border: none;
+    display: none;
+    z-index: 999;
+}
+
+/* =========================================
+   18. TOAST NOTIFICATION
+========================================= */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    background: var(--dark);
+    color: white;
+    padding: 15px 25px;
+    z-index: 4000;
+    font-size: 12px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: .3s;
+    pointer-events: none;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   19. ANIMATIONS
+========================================= */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate {
+    animation: fadeInUp .8s ease both;
+}
+
+@keyframes candleGlow {
+    0%,100% {
+        opacity: .8;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+/* =========================================
+   20. RESPONSIVE DESIGN
+========================================= */
+
+@media(max-width:1000px) {
+    .nav-links {
+        gap: 15px;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .story-grid {
+        gap: 35px;
+    }
+}
+
+@media(max-width:768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: var(--cream);
+        flex-direction: column;
+        padding: 25px;
+        box-shadow: var(--shadow);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 560px;
+        background-position: 65% center;
+    }
+
+    .hero h2 {
+        font-size: 55px;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .categories-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .story-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-image img {
+        height: 350px;
+    }
+
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 40px;
+    }
+
+    .promo-banner h2 {
+        font-size: 42px;
+    }
+}
+
+@media(max-width:500px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card {
+        height: 240px;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-item {
+        justify-content: flex-start;
+        padding-left: 20%;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal-content img {
+        height: 230px;
+    }
+
+    .newsletter-form button {
+        padding: 0 12px;
+        font-size: 10px;
+    }
+
+    .logo-text h1 {
+        font-size: 22px;
+    }
+
+    .nav-actions {
+        gap: 14px;
+    }
+
+    .section-padding {
+        padding: 65px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================
+     ANNOUNCEMENT BAR
+========================================= -->
+
+<div class="announcement">
+    <i class="fas fa-star"></i>
+    FREE DELIVERY ON ORDERS ABOVE NPR 3,000
+    <i class="fas fa-star"></i>
+</div>
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header>
+    <div class="container navbar">
+
+        <a href="#home" class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-fire-flame-curved"></i>
+            </div>
+            <div class="logo-text">
+                <h1>ASP Aroma Glow</h1>
+                <p>LIGHT YOUR MOMENT</p>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#categories">Collections</a></li>
+            <li><a href="#products">Shop Candles</a></li>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+
+            <button class="nav-icon" id="searchBtn" aria-label="Search">
+                <i class="fas fa-search"></i>
+            </button>
+
+            <button class="nav-icon" id="cartBtn" aria-label="Shopping cart">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count">0</span>
+            </button>
+
+            <button class="menu-toggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+
+        </div>
+    </div>
+</header>
+
+<!-- =========================================
+     HERO
+========================================= -->
+
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content animate">
+
+            <span class="hero-tag">WELCOME TO ASP AROMA GLOW</span>
+
+            <h2>
+                Light Up Your
+                <em>Beautiful Moments</em>
+            </h2>
+
+            <p>
+                Discover the magic of handcrafted scented candles.
+                Fill your home with beautiful fragrances, warm light
+                and unforgettable memories.
+            </p>
+
+            <a href="#products" class="btn btn-light">
+                Explore Collection
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================================
+     FEATURES
+========================================= -->
+
+<section class="features">
+    <div class="container features-grid">
+
+        <div class="feature-item">
+            <i class="fas fa-leaf"></i>
+            <div>
+                <h4>Beautiful Fragrances</h4>
+                <p>Carefully selected aromas</p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <i class="fas fa-hand-sparkles"></i>
+            <div>
+                <h4>Handcrafted</h4>
+                <p>Made with love and care</p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <i class="fas fa-gift"></i>
+            <div>
+                <h4>Perfect Gifts</h4>
+                <p>Made for special moments</p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <i class="fas fa-truck"></i>
+            <div>
+                <h4>Nepal Delivery</h4>
+                <p>Order from anywhere in Nepal</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================================
+     CATEGORIES
+========================================= -->
+
+<section class="section-padding" id="categories">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span>EXPLORE OUR WORLD</span>
+            <h2>Find Your Signature Scent</h2>
+            <p>Beautiful fragrances for every mood and every moment.</p>
+        </div>
+
+        <div class="categories-grid">
+
+            <a href="#products" class="category-card" data-filter="floral">
+                <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=700&q=80" alt="Floral scented candle">
+                <div class="category-overlay">
+                    <h3>Floral Collection</h3>
+                    <p>ROMANTIC & ELEGANT</p>
+                </div>
+            </a>
+
+            <a href="#products" class="category-card" data-filter="sweet">
+                <img src="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=700&q=80" alt="Sweet scented candle">
+                <div class="category-overlay">
+                    <h3>Sweet Collection</h3>
+                    <p>WARM & COMFORTING</p>
+                </div>
+            </a>
+
+            <a href="#products" class="category-card" data-filter="fresh">
+                <img src="https://images.unsplash.com/photo-1602523961358-f9f03dd557db?auto=format&fit=crop&w=700&q=80" alt="Fresh scented candle">
+                <div class="category-overlay">
+                    <h3>Fresh Collection</h3>
+                    <p>FRESH & REFRESHING</p>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================================
+     PRODUCTS
+========================================= -->
+
+<section class="section-padding products-section" id="products">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <span>OUR BESTSELLERS</span>
+            <h2>Shop Our Candles</h2>
+            <p>Find the fragrance that makes your space feel like home.</p>
+        </div>
+
+        <div class="product-filters">
+            <button class="filter-btn active" data-filter="all">All Candles</button>
+            <button class="filter-btn" data-filter="floral">Floral</button>
+            <button class="filter-btn" data-filter="sweet">Sweet</button>
+            <button class="filter-btn" data-filter="fresh">Fresh</button>
+        </div>
+
+        <div class="products-grid">
+
+            <!-- VANILLA -->
+
+            <div class="product-card" data-category="sweet"
+                data-name="Vanilla Bliss Candle"
+                data-price="850"
+                data-image="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=700&q=80"
+                data-description="A creamy, warm and comforting vanilla fragrance that creates a relaxing atmosphere in your home.">
+
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=700&q=80" alt="Vanilla Bliss Candle">
+                    <span class="product-badge">BESTSELLER</span>
+                    <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-stars">★★★★★</div>
+                    <h3>Vanilla Bliss</h3>
+                    <p>Warm, creamy and comforting vanilla fragrance.</p>
+                    <div class="product-bottom">
+                        <span class="product-price">NPR 850</span>
+                        <button class="add-cart">ADD TO BAG <i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROSE -->
+
+            <div class="product-card" data-category="floral"
+                data-name="Rose Romance Candle"
+                data-price="950"
+                data-image="https://images.unsplash.com/photo-1602523961358-f9f03dd557db?auto=format&fit=crop&w=700&q=80"
+                data-description="A beautiful rose-inspired floral fragrance that brings romance and elegance into your space.">
+
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1602523961358-f9f03dd557db?auto=format&fit=crop&w=700&q=80" alt="Rose Romance Candle">
+                    <span class="product-badge">POPULAR</span>
+                    <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-stars">★★★★★</div>
+                    <h3>Rose Romance</h3>
+                    <p>Soft, romantic and elegant rose fragrance.</p>
+                    <div class="product-bottom">
+                        <span class="product-price">NPR 950</span>
+                        <button class="add-cart">ADD TO BAG <i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LAVENDER -->
+
+            <div class="product-card" data-category="floral"
+                data-name="Lavender Dreams Candle"
+                data-price="900"
+                data-image="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=700&q=80"
+                data-description="A calming lavender-inspired aroma for a peaceful and cozy atmosphere.">
+
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=700&q=80" alt="Lavender Dreams Candle">
+                    <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-stars">★★★★★</div>
+                    <h3>Lavender Dreams</h3>
+                    <p>Gentle, soothing and relaxing lavender aroma.</p>
+                    <div class="product-bottom">
+                        <span class="product-price">NPR 900</span>
+                        <button class="add-cart">ADD TO BAG <i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JASMINE -->
+
+            <div class="product-card" data-category="floral"
+                data-name="Jasmine Elegance Candle"
+                data-price="950"
+                data-image="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=700&q=80"
+                data-description="A delicate and luxurious jasmine-inspired fragrance with a beautiful floral character.">
+
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=700&q=80" alt="Jasmine Elegance Candle">
+                    <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-stars">★★★★★</div>
+                    <h3>Jasmine Elegance</h3>
+                    <p>Delicate, luxurious and graceful floral aroma.</p>
+                    <div class="product-bottom">
+                        <span class="product-price">NPR 950</span>
+                        <button class="add-cart">ADD TO BAG <i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COFFEE -->
+
+            <div class="product-card" data-category="sweet"
+                data-name="Coffee Cozy Candle"
+                data-price="800"
+                data-image="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=700&q=80"
+                data-description="A delicious coffee-inspired fragrance that adds warmth and coziness to your surroundings.">
+
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=700&q=80" alt="Coffee Cozy Candle">
+                    <span class="product-badge">NEW</span>
+                    <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-stars">★★★★★</div>
+                    <h3>Coffee Cozy</h3>
+                    <p>Rich, warm and inviting coffee fragrance.</p>
+                    <div class="product-bottom">
+                        <span class="product-price">NPR 800</span>
+                        <button class="add-cart">ADD TO BAG <i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LEMON -->
+
+            <div class="product-card" data-category="fresh"
+                data-name="Lemon Sunshine Candle"
+                data-price="750"
+                data-image="https://images.unsplash.com/photo-1602523961358-f9f03dd557db?auto=format&fit=crop&w=700&q=80"
+                data-description="A bright lemon-inspired fragrance with a fresh and uplifting citrus character.">
+
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1602523961358-f9f03dd557db?auto=format&fit=crop&w=700&q=80" alt="Lemon Sunshine Candle">
+                    <button class="product-wishlist"><i class="far fa-heart"></i></button>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-stars">★★★★★</div>
+                    <h3>Lemon Sunshine</h3>
+                    <p>Fresh, vibrant and energizing lemon fragrance.</p>
+                    <div class="product-bottom">
+                        <span class="product-price">NPR 750</span>
+                        <button class="add-cart">ADD TO BAG <i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================================
+     BRAND STORY
+========================================= -->
+
+<section class="section-padding" id="story">
+    <div class="container story-grid">
+
+        <div class="story-image">
+            <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=900&q=85" alt="ASP Aroma Glow candle collection">
+        </div>
+
+        <div class="story-content">
+            <span>OUR STORY</span>
+
+            <h2>Every Candle Tells A Beautiful Story</h2>
+
+            <p>
+                Welcome to ASP Aroma Glow, where fragrance meets elegance.
+                We believe that little moments can create beautiful memories.
+            </p>
+
+            <p>
+                Our scented candle collection is inspired by the beauty
+                of nature, peaceful evenings, warm homes and special moments.
+                From sweet vanilla to refreshing lemon, there is a fragrance
+                for every personality.
+            </p>
+
+            <p>
+                Make your everyday moments extraordinary with ASP Aroma Glow.
+            </p>
+
+            <a href="#products" class="btn">Discover Our Candles</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================================
+     PROMOTION
+========================================= -->
+
+<section class="promo-banner">
+    <span>MAKE EVERY MOMENT SPECIAL</span>
+    <h2>Light. Relax. Enjoy.</h2>
+    <p>Bring warmth, fragrance and elegance into your home.</p>
+    <a href="#products" class="btn btn-light">Shop Now</a>
+</section>
+
+<!-- =========================================
+     BENEFITS
+========================================= -->
+
+<section class="section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>WHY CHOOSE US</span>
+            <h2>The ASP Aroma Glow Experience</h2>
+        </div>
+
+        <div class="benefits-grid">
+
+            <div class="benefit-card">
+                <i class="fas fa-heart"></i>
+                <h3>Made With Love</h3>
+                <p>Beautiful candle collections designed with attention to detail and a passion for fragrance.</p>
+            </div>
+
+            <div class="benefit-card">
+                <i class="fas fa-spa"></i>
+                <h3>Beautiful Aromas</h3>
+                <p>Explore delightful fragrance profiles that complement different moods and spaces.</p>
+            </div>
+
+            <div class="benefit-card">
+                <i class="fas fa-box-open"></i>
+                <h3>Gift Worthy</h3>
+                <p>Thoughtful candle gifts for birthdays, celebrations, anniversaries and special occasions.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- =========================================
+     TESTIMONIALS
+========================================= -->
+
+<section class="section-padding testimonials">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>HAPPY MOMENTS</span>
+            <h2>Love From Our Customers</h2>
+        </div>
+
+        <div class="testimonial-card">
+            <i class="fas fa-quote-left quote-icon"></i>
+
+            <p>
+                "The fragrance is so beautiful and makes my room feel
+                warm and cozy. I absolutely love the collection!"
+            </p>
+
+            <h4>Happy Customer</h4>
+            <span>ASP Aroma Glow Customer</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- =========================================
+     NEWSLETTER
+========================================= -->
+
+<section class="newsletter">
+    <div class="container">
+
+        <h2>Stay In Our Fragrance Circle</h2>
+
+        <p>
+            Subscribe for new collections, special offers and beautiful updates.
+        </p>
+
+        <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="Enter your email address" required>
+            <button type="submit">SUBSCRIBE</button>
+        </form>
+
+    </div>
+</section>
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer id="contact">
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <h2>ASP Aroma Glow</h2>
+
+                <p>
+                    Discover beautiful fragrances and create unforgettable
+                    moments with our scented candle collection.
+                </p>
+
+                <div class="social-links">
+                    <a href="https://www.facebook.com/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Collections</a></li>
+                    <li><a href="#products">Shop Candles</a></li>
+                    <li><a href="#story">About Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Our Products</h3>
+                <ul>
+                    <li><a href="#products">Vanilla Candle</a></li>
+                    <li><a href="#products">Rose Candle</a></li>
+                    <li><a href="#products">Lavender Candle</a></li>
+                    <li><a href="#products">Jasmine Candle</a></li>
+                    <li><a href="#products">Coffee Candle</a></li>
+                    <li><a href="#products">Lemon Candle</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contact & Payments</h3>
+
+                <ul>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:9856782105">9856782105</a>
+                    </li>
+
+                    <li>
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://wa.me/9779856782105" target="_blank">
+                            WhatsApp Us
+                        </a>
+                    </li>
+
+                    <li>
+                        <i class="fas fa-money-bill-wave"></i>
+                        Payment Contact
+                    </li>
+
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        Nepal
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © 2026 ASP Aroma Glow. All Rights Reserved.
+                | Designed With <i class="fas fa-heart" style="color:#c69c65"></i>
+            </p>
+        </div>
+
+    </div>
+</footer>
+
+<!-- =========================================
+     CART SIDEBAR
+========================================= -->
+
+<div class="cart-overlay"></div>
+
+<div class="cart-sidebar">
+
+    <div class="cart-header">
+        <h3>Your Shopping Bag</h3>
+        <button class="close-cart" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="cart-items">
+        <p style="text-align:center;color:#888;margin-top:50px">
+            Your bag is currently empty.
+        </p>
+    </div>
+
+    <div class="cart-total">
+        <div>
+            <span>Subtotal</span>
+            <span id="cartTotal">NPR 0</span>
+        </div>
+
+        <button class="checkout-btn" id="checkoutBtn">
+            ORDER VIA WHATSAPP
+            <i class="fab fa-whatsapp"></i>
+        </button>
+    </div>
+
+</div>
+
+<!-- =========================================
+     PRODUCT MODAL
+========================================= -->
+
+<div class="modal" id="productModal">
+    <div class="modal-content">
+
+        <button class="modal-close">&times;</button>
+
+        <img id="modalImage" src="" alt="Selected candle">
+
+        <div class="modal-details">
+            <div class="product-stars">★★★★★</div>
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalDescription"></p>
+
+            <h3 id="modalPrice" style="color:#76513b;margin-bottom:20px"></h3>
+
+            <button class="btn" id="modalAddCart">
+                Add To Shopping Bag
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- =========================================
+     WHATSAPP FLOATING BUTTON
+========================================= -->
+
+<a href="https://wa.me/9779856782105?text=Hello%20ASP%20Aroma%20Glow%2C%20I%20would%20like%20to%20know%20more%20about%20your%20candles."
+   class="whatsapp-float"
+   target="_blank"
+   aria-label="Chat on WhatsApp">
+
+    <i class="fab fa-whatsapp"></i>
+
+</a>
+
+<button class="back-top" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<div class="toast" id="toast"></div>
+
+<!-- =========================================
+     JAVASCRIPT + JQUERY
+========================================= -->
+
+<script>
+
+/* =========================================
+   01. GLOBAL VARIABLES
+========================================= */
+
+let cart = [];
+
+let selectedProduct = null;
+
+const whatsappNumber = "9779856782105";
+
+
+/* =========================================
+   02. DOCUMENT READY
+========================================= */
+
+$(document).ready(function() {
+
+    initializeNavigation();
+
+    initializeProductFilters();
+
+    initializeCart();
+
+    initializeWishlist();
+
+    initializeProductModal();
+
+    initializeNewsletter();
+
+    initializeSearch();
+
+    initializeScrollEffects();
+
+    initializeCategoryNavigation();
+
+});
+
+
+/* =========================================
+   03. NAVIGATION
+========================================= */
+
+function initializeNavigation() {
+
+    $(".menu-toggle").on("click", function() {
+
+        $(".nav-links").toggleClass("active");
+
+        $(this).find("i").toggleClass("fa-bars fa-times");
+
+    });
+
+    $(".nav-links a").on("click", function() {
+
+        $(".nav-links").removeClass("active");
+
+        $(".menu-toggle i")
+            .removeClass("fa-times")
+            .addClass("fa-bars");
+
+    });
+
+}
+
+
+/* =========================================
+   04. PRODUCT FILTERS
+========================================= */
+
+function initializeProductFilters() {
+
+    $(".filter-btn").on("click", function() {
+
+        let filter = $(this).attr("data-filter");
+
+        $(".filter-btn").removeClass("active");
+
+        $(this).addClass("active");
+
+        $(".product-card").each(function() {
+
+            let category = $(this).attr("data-category");
+
+            if(filter === "all" || category === filter) {
+
+                $(this).stop(true,true).fadeIn(400);
+
+            } else {
+
+                $(this).stop(true,true).fadeOut(200);
+
+            }
+
+        });
+
+    });
+
+}
+
+
+/* =========================================
+   05. CATEGORY NAVIGATION
+========================================= */
+
+function initializeCategoryNavigation() {
+
+    $(".category-card").on("click", function() {
+
+        let category = $(this).attr("data-filter");
+
+        $(".filter-btn").removeClass("active");
+
+        $('.filter-btn[data-filter="' + category + '"]')
+            .addClass("active");
+
+        $(".product-card").each(function() {
+
+            if($(this).attr("data-category") === category) {
+
+                $(this).show();
+
+            } else {
+
+                $(this).hide();
+
+            }
+
+        });
+
+    });
+
+}
+
+
+/* =========================================
+   06. ADD PRODUCT TO CART
+========================================= */
+
+function addToCart(product) {
+
+    let existing = cart.find(item => item.name === product.name);
+
+    if(existing) {
+
+        existing.quantity++;
+
+    } else {
+
+        cart.push({
+
+            name: product.name,
+
+            price: product.price,
+
+            image: product.image,
+
+            quantity: 1
+
+        });
+
+    }
+
+    updateCart();
+
+    showToast(product.name + " added to your bag!");
+
+}
+
+
+/* =========================================
+   07. CART INITIALIZATION
+========================================= */
+
+function initializeCart() {
+
+    $(document).on("click", ".add-cart", function() {
+
+        let card = $(this).closest(".product-card");
+
+        let product = {
+
+            name: card.attr("data-name"),
+
+            price: Number(card.attr("data-price")),
+
+            image: card.attr("data-image")
+
+        };
+
+        addToCart(product);
+
+    });
+
+    $("#cartBtn").on("click", openCart);
+
+    $(".close-cart, .cart-overlay").on("click", closeCart);
+
+    $("#checkoutBtn").on("click", checkoutWhatsApp);
+
+}
+
+
+/* =========================================
+   08. UPDATE CART
+========================================= */
+
+function updateCart() {
+
+    let total = 0;
+
+    let count = 0;
+
+    let html = "";
+
+    if(cart.length === 0) {
+
+        html = `
+            <p style="text-align:center;color:#888;margin-top:50px">
+                Your bag is currently empty.
+            </p>
+        `;
+
+    }
+
+    cart.forEach((item,index) => {
+
+        total += item.price * item.quantity;
+
+        count += item.quantity;
+
+        html += `
+
+            <div class="cart-item">
+
+                <img src="${item.image}" alt="${item.name}">
+
+                <div>
+
+                    <h4>${item.name}</h4>
+
+                    <p>NPR ${item.price.toLocaleString("en-IN")} × ${item.quantity}</p>
+
+                    <div style="display:flex;gap:10px;margin-top:8px">
+
+                        <button onclick="changeQuantity(${index},-1)">−</button>
+
+                        <span>${item.quantity}</span>
+
+                        <button onclick="changeQuantity(${index},1)">+</button>
+
+                    </div>
+
+                </div>
+
+                <button class="remove-item" onclick="removeFromCart(${index})">
+                    <i class="fas fa-trash"></i>
+                </button>
+
+            </div>
+
+        `;
+
+    });
+
+    $(".cart-items").html(html);
+
+    $(".cart-count").text(count);
+
+    $("#cartTotal").text("NPR " + total.toLocaleString("en-IN"));
+
+}
+
+
+/* =========================================
+   09. CHANGE QUANTITY
+========================================= */
+
+function changeQuantity(index,amount) {
+
+    cart[index].quantity += amount;
+
+    if(cart[index].quantity <= 0) {
+
+        cart.splice(index,1);
+
+    }
+
+    updateCart();
+
+}
+
+
+/* =========================================
+   10. REMOVE PRODUCT
+========================================= */
+
+function removeFromCart(index) {
+
+    let name = cart[index].name;
+
+    cart.splice(index,1);
+
+    updateCart();
+
+    showToast(name + " removed from your bag.");
+
+}
+
+
+/* =========================================
+   11. OPEN CART
+========================================= */
+
+function openCart() {
+
+    $(".cart-sidebar").addClass("open");
+
+    $(".cart-overlay").addClass("open");
+
+    $("body").css("overflow","hidden");
+
+}
+
+
+/* =========================================
+   12. CLOSE CART
+========================================= */
+
+function closeCart() {
+
+    $(".cart-sidebar").removeClass("open");
+
+    $(".cart-overlay").removeClass("open");
+
+    $("body").css("overflow","");
+
+}
+
+
+/* =========================================
+   13. WHATSAPP CHECKOUT
+========================================= */
+
+function checkoutWhatsApp() {
+
+    if(cart.length === 0) {
+
+        showToast("Please add a candle to your bag first.");
+
+        return;
+
+    }
+
+    let message = "Hello ASP Aroma Glow! I would like to place an order:%0A%0A";
+
+    let total = 0;
+
+    cart.forEach((item,index) => {
+
+        let subtotal = item.price * item.quantity;
+
+        total += subtotal;
+
+        message +=
+            (index + 1) + ". " +
+            item.name +
+            " - NPR " +
+            item.price +
+            " x " +
+            item.quantity +
+            " = NPR " +
+            subtotal +
+            "%0A";
+
+    });
+
+    message += "%0A--------------------%0A";
+
+    message += "Total: NPR " + total;
+
+    message += "%0A%0APlease share the ordering and payment details.";
+
+    window.open(
+        "https://wa.me/" + whatsappNumber + "?text=" + message,
+        "_blank"
+    );
+
+}
+
+
+/* =========================================
+   14. WISHLIST
+========================================= */
+
+function initializeWishlist() {
+
+    $(".product-wishlist").on("click", function() {
+
+        $(this).toggleClass("liked");
+
+        $(this).find("i").toggleClass("far fas");
+
+        if($(this).hasClass("liked")) {
+
+            showToast("Added to your favourites!");
+
+        } else {
+
+            showToast("Removed from your favourites.");
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   15. PRODUCT QUICK VIEW
+========================================= */
+
+function initializeProductModal() {
+
+    $(".product-image img").on("click", function() {
+
+        let card = $(this).closest(".product-card");
+
+        selectedProduct = {
+
+            name: card.attr("data-name"),
+
+            price: Number(card.attr("data-price")),
+
+            image: card.attr("data-image"),
+
+            description: card.attr("data-description")
+
+        };
+
+        $("#modalImage").attr("src",selectedProduct.image);
+
+        $("#modalTitle").text(selectedProduct.name);
+
+        $("#modalDescription").text(selectedProduct.description);
+
+        $("#modalPrice").text(
+            "NPR " + selectedProduct.price.toLocaleString("en-IN")
+        );
+
+        $("#productModal").css("display","flex");
+
+    });
+
+    $(".modal-close, #productModal").on("click", function(e) {
+
+        if(e.target === this || $(this).hasClass("modal-close")) {
+
+            $("#productModal").fadeOut(200);
+
+        }
+
+    });
+
+    $(".modal-content").on("click", function(e) {
+
+        e.stopPropagation();
+
+    });
+
+    $("#modalAddCart").on("click", function() {
+
+        if(selectedProduct) {
+
+            addToCart(selectedProduct);
+
+            $("#productModal").fadeOut(200);
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   16. NEWSLETTER
+========================================= */
+
+function initializeNewsletter() {
+
+    $("#newsletterForm").on("submit", function(e) {
+
+        e.preventDefault();
+
+        let email = $(this).find("input").val();
+
+        if(email) {
+
+            showToast("Thank you for subscribing!");
+
+            $(this).trigger("reset");
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   17. SEARCH
+========================================= */
+
+function initializeSearch() {
+
+    $("#searchBtn").on("click", function() {
+
+        let search = prompt("Search for your favourite candle:");
+
+        if(search === null || search.trim() === "") {
+
+            return;
+
+        }
+
+        search = search.toLowerCase();
+
+        let found = 0;
+
+        $(".product-card").each(function() {
+
+            let name = $(this).attr("data-name").toLowerCase();
+
+            let description = $(this).attr("data-description").toLowerCase();
+
+            if(name.includes(search) || description.includes(search)) {
+
+                $(this).show();
+
+                found++;
+
+            } else {
+
+                $(this).hide();
+
+            }
+
+        });
+
+        $(".filter-btn").removeClass("active");
+
+        $('html, body').animate({
+
+            scrollTop: $("#products").offset().top - 90
+
+        },500);
+
+        if(found === 0) {
+
+            showToast("No matching candles found.");
+
+        } else {
+
+            showToast(found + " matching product(s) found.");
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   18. SCROLL EFFECTS
+========================================= */
+
+function initializeScrollEffects() {
+
+    $(window).on("scroll", function() {
+
+        let scroll = $(this).scrollTop();
+
+        if(scroll > 350) {
+
+            $(".back-top").fadeIn();
+
+        } else {
+
+            $(".back-top").fadeOut();
+
+        }
+
+    });
+
+    $(".back-top").on("click", function() {
+
+        $("html,body").animate({
+
+            scrollTop: 0
+
+        },700);
+
+    });
+
+}
+
+
+/* =========================================
+   19. TOAST NOTIFICATION
+========================================= */
+
+function showToast(message) {
+
+    $("#toast").text(message).addClass("show");
+
+    setTimeout(function() {
+
+        $("#toast").removeClass("show");
+
+    },2500);
+
+}
+
+
+/* =========================================
+   20. KEYBOARD SUPPORT
+========================================= */
+
+$(document).on("keydown",function(e) {
+
+    if(e.key === "Escape") {
+
+        closeCart();
+
+        $("#productModal").fadeOut(200);
+
+        $(".nav-links").removeClass("active");
+
+    }
+
+});
+
+
+/* =========================================
+   21. PRODUCT DATA
+========================================= */
+
+const candleCollection = [
+
+    {
+        id: 1,
+        name: "Vanilla Bliss",
+        category: "sweet",
+        price: 850
+    },
+
+    {
+        id: 2,
+        name: "Rose Romance",
+        category: "floral",
+        price: 950
+    },
+
+    {
+        id: 3,
+        name: "Lavender Dreams",
+        category: "floral",
+        price: 900
+    },
+
+    {
+        id: 4,
+        name: "Jasmine Elegance",
+        category: "floral",
+        price: 950
+    },
+
+    {
+        id: 5,
+        name: "Coffee Cozy",
+        category: "sweet",
+        price: 800
+    },
+
+    {
+        id: 6,
+        name: "Lemon Sunshine",
+        category: "fresh",
+        price: 750
+    }
+
+];
+
+
+/* =========================================
+   22. PRICE FORMATTER
+========================================= */
+
+function formatNPR(amount) {
+
+    return "NPR " + Number(amount).toLocaleString("en-IN");
+
+}
+
+
+/* =========================================
+   23. PRODUCT COUNT
+========================================= */
+
+function getProductCount() {
+
+    return candleCollection.length;
+
+}
+
+
+/* =========================================
+   24. CATEGORY COUNT
+========================================= */
+
+function getCategoryCount(category) {
+
+    return candleCollection.filter(function(item) {
+
+        return item.category === category;
+
+    }).length;
+
+}
+
+
+/* =========================================
+   25. INITIALIZATION
+========================================= */
+
+console.log("ASP Aroma Glow website initialized successfully.");
+
+console.log("Available candles:",getProductCount());
+
+console.log("Floral candles:",getCategoryCount("floral"));
+
+console.log("Sweet candles:",getCategoryCount("sweet"));
+
+console.log("Fresh candles:",getCategoryCount("fresh"));
+
+</script>
+
+</body>
+</html>
